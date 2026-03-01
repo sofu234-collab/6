@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>000 인테리어 스튜디오 | 1:1 프리미엄 실내 인테리어</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;500;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Noto Serif KR"', 'serif'],
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                    },
+                    colors: {
+                        space: {
+                            50: '#fcfcfc',
+                            100: '#f5f5f5',
+                            200: '#e5e5e5',
+                            800: '#2d2d2d',
+                            900: '#1a1a1a',
+                        },
+                        taupe: {
+                            400: '#a39182',
+                            500: '#8c7a6b',
+                            600: '#736254',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Noto Sans KR', sans-serif; background-color: #fcfcfc; color: #2d2d2d; overflow-x: hidden; }
+        h1, h2, h3, h4, h5, .font-serif { font-family: 'Noto Serif KR', serif; }
+        
+        /* Smooth fade-up and fade-in animations */
+        .fade-up {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        .fade-up.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Zoom Animation */
+        .ken-burns {
+            animation: kenBurns 20s ease-out infinite alternate;
+        }
+        @keyframes kenBurns {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.1); }
+        }
+
+        /* Elegant underline hover effect */
+        .hover-underline::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            transform: scaleX(0);
+            height: 1px;
+            bottom: -4px;
+            left: 0;
+            background-color: #8c7a6b;
+            transform-origin: bottom right;
+            transition: transform 0.4s cubic-bezier(0.86, 0, 0.07, 1);
+        }
+        .hover-underline:hover::after {
+            transform: scaleX(1);
+            transform-origin: bottom left;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-taupe-500 selection:text-white">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-500 bg-transparent" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24">
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <span class="font-serif text-2xl tracking-[0.2em] text-white transition-colors duration-300" id="logo-text">000 STUDIO</span>
+                </div>
+                <div class="hidden md:flex space-x-10 items-center">
+                    <a href="#philosophy" class="relative text-white/90 hover:text-white text-sm tracking-widest uppercase hover-underline transition-colors duration-300 nav-link">My Philosophy</a>
+                    <a href="#projects" class="relative text-white/90 hover:text-white text-sm tracking-widest uppercase hover-underline transition-colors duration-300 nav-link">Projects</a>
+                    <a href="#process" class="relative text-white/90 hover:text-white text-sm tracking-widest uppercase hover-underline transition-colors duration-300 nav-link">Process</a>
+                    <a href="#contact" class="bg-white/10 backdrop-blur-sm border border-white/30 text-white px-6 py-2.5 hover:bg-white hover:text-space-900 transition-all duration-300 text-sm tracking-widest uppercase nav-btn">1:1 상담 예약</a>
+                </div>
+                <!-- Mobile menu button -->
+                <div class="md:hidden flex items-center">
+                    <button class="text-white hover:text-gray-300 focus:outline-none nav-link">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 z-0">
+            <!-- AI Enhanced High-res Interior Image -->
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=2069&auto=format&fit=crop" alt="Premium Interior Design" class="w-full h-full object-cover ken-burns">
+        </div>
+        <!-- Elegant dark gradient overlay -->
+        <div class="absolute inset-0 bg-gradient-to-t from-space-900/80 via-space-900/30 to-space-900/60 z-10"></div>
+
+        <div class="max-w-5xl mx-auto px-4 relative z-20 text-center mt-20">
+            <p class="text-taupe-400 text-xs md:text-sm tracking-[0.4em] uppercase mb-6 fade-up visible font-medium">1:1 Premium Interior Studio</p>
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif text-white mb-8 leading-[1.2] fade-up visible" style="transition-delay: 200ms;">
+                디자이너의 감각과<br>당신의 취향이 만나는 곳
+            </h1>
+            <p class="text-white/70 text-base md:text-lg max-w-2xl mx-auto font-light leading-relaxed tracking-wide fade-up visible" style="transition-delay: 400ms;">
+                대표 디자이너가 상담부터 3D AI 설계, 시공 감리, 홈스타일링까지 전 과정을 직접 책임지고 소통하는 1:1 맞춤형 실내 인테리어 스튜디오입니다.
+            </p>
+            <div class="mt-12 fade-up visible" style="transition-delay: 600ms;">
+                <a href="#projects" class="inline-flex items-center justify-center w-14 h-14 rounded-full border border-white/30 text-white hover:bg-white hover:text-space-900 transition-all duration-500">
+                    <i class="fas fa-arrow-down font-light"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Philosophy Section -->
+    <section id="philosophy" class="py-32 bg-space-50 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-16 items-center">
+                <div class="md:col-span-5 fade-up">
+                    <span class="block text-taupe-500 text-xs tracking-[0.3em] font-bold uppercase mb-4">My Philosophy</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-space-900 mb-8 leading-tight">
+                        처음부터 끝까지,<br>디자이너가 직접 책임집니다.
+                    </h2>
+                    <div class="w-10 h-[1px] bg-taupe-500 mb-8"></div>
+                    <p class="text-space-800/70 mb-6 leading-relaxed font-light text-[15px]">
+                        공장처럼 찍어내는 인테리어와는 다릅니다. 000 스튜디오는 최상의 퀄리티 유지를 위해 한 달에 단 2개의 현장만 집중하여 진행합니다. 당신의 이야기에 귀 기울이고 삶의 방식을 도면에 담아냅니다.
+                    </p>
+                    <p class="text-space-800/70 leading-relaxed font-light text-[15px] mb-10">
+                        영업 사원이나 외주 소장에게 현장을 떠넘기지 않습니다. 대표 디자이너가 매일 현장에 상주하며 마감재의 1mm 오차, 빛의 온도까지 꼼꼼하게 컨트롤합니다. 당신의 가장 사적인 공간을 온전한 안식처로 만들어 드립니다.
+                    </p>
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Signature_placeholder.svg/1200px-Signature_placeholder.svg.png" alt="Signature" class="w-24 opacity-30 mix-blend-multiply">
+                </div>
+                <div class="md:col-span-7 relative fade-up" style="transition-delay: 200ms;">
+                    <!-- Aesthetic asymmetrical image layout -->
+                    <div class="aspect-[4/5] md:aspect-[3/4] overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?q=80&w=1932&auto=format&fit=crop" alt="Minimalist Interior" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-10 -left-10 w-2/3 aspect-square overflow-hidden hidden md:block border-8 border-space-50 shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?q=80&w=2000&auto=format&fit=crop" alt="Interior Detail" class="w-full h-full object-cover">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Projects (Portfolio) Section -->
+    <section id="projects" class="py-32 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-20">
+            <div class="flex flex-col md:flex-row md:items-end justify-between fade-up">
+                <div>
+                    <span class="block text-taupe-500 text-xs tracking-[0.3em] font-bold uppercase mb-4">Selected Works</span>
+                    <h2 class="text-3xl md:text-5xl font-serif text-space-900 leading-tight">포트폴리오</h2>
+                </div>
+                <a href="#" class="inline-block mt-6 md:mt-0 text-space-900 text-sm tracking-widest uppercase hover-underline relative pb-1">
+                    View All Projects
+                </a>
+            </div>
+        </div>
+        
+        <!-- Horizontal Scrollable or Grid Projects -->
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-16">
+                
+                <!-- Project 1 -->
+                <div class="group cursor-pointer fade-up">
+                    <div class="overflow-hidden mb-6 bg-space-100 aspect-[4/3] relative">
+                        <!-- AI Enhanced Photo with Virtual Staging concept -->
+                        <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?q=80&w=2070&auto=format&fit=crop" alt="Apartment Remodeling" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-serif text-space-900 mb-2">서초동 ㅇㅇ아파트 전체 리모델링</h3>
+                            <p class="text-space-800/60 font-light text-sm">Residential · 40py</p>
+                        </div>
+                        <span class="text-taupe-500 text-sm">2025</span>
+                    </div>
+                </div>
+
+                <!-- Project 2 (Offset downward for elegant masonry look) -->
+                <div class="group cursor-pointer fade-up md:mt-24" style="transition-delay: 200ms;">
+                    <div class="overflow-hidden mb-6 bg-space-100 aspect-[4/3] md:aspect-[3/4] relative">
+                        <img src="https://images.unsplash.com/photo-1615873968403-89e068629265?q=80&w=1932&auto=format&fit=crop" alt="Boutique Cafe" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-serif text-space-900 mb-2">연남동 개인 카페 'O'</h3>
+                            <p class="text-space-800/60 font-light text-sm">Commercial · 25py</p>
+                        </div>
+                        <span class="text-taupe-500 text-sm">2025</span>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="group cursor-pointer fade-up md:-mt-12">
+                    <div class="overflow-hidden mb-6 bg-space-100 aspect-[4/3] relative">
+                        <img src="https://images.unsplash.com/photo-1512918728675-ed5a9ecdebfd?q=80&w=2070&auto=format&fit=crop" alt="Creator Studio" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-serif text-space-900 mb-2">판교 1인 크리에이터 스튜디오</h3>
+                            <p class="text-space-800/60 font-light text-sm">Office/Studio · 15py</p>
+                        </div>
+                        <span class="text-taupe-500 text-sm">2024</span>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="group cursor-pointer fade-up md:mt-12" style="transition-delay: 200ms;">
+                    <div class="overflow-hidden mb-6 bg-space-100 aspect-[4/3] relative">
+                        <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?q=80&w=2070&auto=format&fit=crop" alt="Pop-up Showroom" class="w-full h-full object-cover transform transition-transform duration-1000 group-hover:scale-105">
+                        <div class="absolute inset-0 bg-black/0 group-hover:bg-black/10 transition-colors duration-500"></div>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h3 class="text-xl font-serif text-space-900 mb-2">성수동 뷰티 팝업 쇼룸</h3>
+                            <p class="text-space-800/60 font-light text-sm">Commercial · 30py</p>
+                        </div>
+                        <span class="text-taupe-500 text-sm">2024</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Work Process -->
+    <section id="process" class="py-32 bg-space-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-24 fade-up">
+                <span class="block text-taupe-400 text-xs tracking-[0.3em] font-bold uppercase mb-4">1:1 Direct Process</span>
+                <h2 class="text-3xl md:text-4xl font-serif">프로젝트 진행 과정</h2>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 border-t border-space-800 pt-16">
+                <!-- Step 1 -->
+                <div class="relative fade-up">
+                    <span class="text-space-800 text-6xl font-serif absolute -top-12 -left-4 font-black">01</span>
+                    <h3 class="text-lg font-serif mb-4 relative z-10 text-taupe-400">1:1 심층 상담</h3>
+                    <p class="text-white/60 text-sm leading-relaxed font-light">대표 디자이너가 현장에 방문하여 실측을 진행하며, 고객님의 예산과 취향, 라이프스타일을 꼼꼼히 인터뷰합니다.</p>
+                </div>
+                <!-- Step 2 -->
+                <div class="relative fade-up" style="transition-delay: 100ms;">
+                    <span class="text-space-800 text-6xl font-serif absolute -top-12 -left-4 font-black">02</span>
+                    <h3 class="text-lg font-serif mb-4 relative z-10 text-taupe-400">AI & 3D 스테이징</h3>
+                    <p class="text-white/60 text-sm leading-relaxed font-light">자체 AI 기술과 버추얼 스테이징 기법을 통해, 시공 전 가구가 모두 배치된 우리 집의 모습을 현실처럼 미리 보여드립니다.</p>
+                </div>
+                <!-- Step 3 -->
+                <div class="relative fade-up" style="transition-delay: 200ms;">
+                    <span class="text-space-800 text-6xl font-serif absolute -top-12 -left-4 font-black">03</span>
+                    <h3 class="text-lg font-serif mb-4 relative z-10 text-taupe-400">책임 시공 및 감리</h3>
+                    <p class="text-white/60 text-sm leading-relaxed font-light">디자이너가 직접 매일 현장을 체크합니다. 설계 도면과 1mm의 오차도 나지 않도록 전문 시공팀과 호흡을 맞춥니다.</p>
+                </div>
+                <!-- Step 4 -->
+                <div class="relative fade-up" style="transition-delay: 300ms;">
+                    <span class="text-space-800 text-6xl font-serif absolute -top-12 -left-4 font-black">04</span>
+                    <h3 class="text-lg font-serif mb-4 relative z-10 text-taupe-400">홈스타일링 제안</h3>
+                    <p class="text-white/60 text-sm leading-relaxed font-light">공사가 끝난 후 공간에 어울리는 조명, 가구, 패브릭 등 세세한 소품까지 디자이너의 안목으로 함께 셀렉해 드립니다.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Visual Divider -->
+    <div class="h-[60vh] w-full bg-fixed bg-center bg-cover relative fade-up" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=2070&auto=format&fit=crop');">
+        <div class="absolute inset-0 bg-space-900/40"></div>
+        <div class="absolute inset-0 flex items-center justify-center text-center px-4">
+            <p class="text-white text-2xl md:text-4xl font-serif leading-snug font-light italic opacity-90">
+                "디자인은 공간을 만들고,<br>공간은 사람의 행복을 만듭니다."
+            </p>
+        </div>
+    </div>
+
+    <!-- Contact / Kakao CTA -->
+    <section id="contact" class="py-32 bg-space-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-up">
+            <span class="block text-taupe-500 text-xs tracking-[0.3em] font-bold uppercase mb-6">Contact Us</span>
+            <h2 class="text-4xl md:text-5xl font-serif text-space-900 mb-8">디자이너와 함께하는 공간 프로젝트</h2>
+            <p class="text-space-800/60 mb-12 leading-relaxed font-light">
+                한 달에 진행할 수 있는 프로젝트 수가 한정되어 있어 100% 사전 예약제로 상담을 진행합니다.<br>
+                평면도나 원하시는 레퍼런스 사진이 있으실 경우 더욱 원활한 상담이 가능합니다.
+            </p>
+            
+            <a href="https://open.kakao.com/o/대표님_오픈채팅링크" target="_blank" class="inline-flex items-center justify-center bg-space-900 text-white px-10 py-5 text-sm tracking-widest uppercase hover:bg-taupe-500 transition-colors duration-500 w-full md:w-auto">
+                <i class="fas fa-comment mr-3 text-lg"></i> 디자이너 김00과 카카오톡 상담하기
+            </a>
+            
+            <p class="mt-8 text-xs text-space-800/40 font-light tracking-wide uppercase">
+                상담 가능 시간 : 평일 10:00 - 18:00
+            </p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-space-900 text-white/50 py-16 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-2 gap-12 font-light text-[13px]">
+            <div>
+                <span class="font-serif text-xl tracking-[0.2em] text-white block mb-6">000 STUDIO</span>
+                <p class="mb-1">상호: 000 | 대표: 김00</p>
+                <p class="mb-1">사업자등록번호: 000-00-00000</p>
+                <p class="mb-6">소재지: 경기도 수원시 ㅇㅇ구 ㅇㅇ동</p>
+                <p>E. official@email.com | T. 031-000-0000</p>
+            </div>
+            
+            <div class="md:text-right flex flex-col justify-between">
+                <div class="flex space-x-6 md:justify-end mb-8">
+                    <a href="#" class="text-white/50 hover:text-taupe-400 transition-colors"><i class="fab fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-white/50 hover:text-taupe-400 transition-colors"><i class="fab fa-blog text-xl"></i></a>
+                </div>
+                <!-- Portfolio Notice -->
+                <div class="mt-auto pt-8 border-t border-white/10 inline-block text-left md:text-right">
+                    <p class="text-[11px] text-white/30 leading-relaxed">
+                        Designed & Powered by <strong class="text-taupe-400 font-normal">000</strong><br>
+                        * 본 사이트에 사용된 포트폴리오 이미지는 사진기능사의 전문 리터칭과 AI 스테이징 기술이 적용되었습니다.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Intersection Observer for elegant fade-up animations
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px',
+                threshold: 0.15
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            const fadeElements = document.querySelectorAll('.fade-up');
+            fadeElements.forEach(el => observer.observe(el));
+
+            // Navbar visual changes on scroll
+            const navbar = document.getElementById('navbar');
+            const logoText = document.getElementById('logo-text');
+            const navLinks = document.querySelectorAll('.nav-link');
+            const navBtn = document.querySelector('.nav-btn');
+
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+                    navbar.classList.remove('bg-transparent');
+                    
+                    logoText.classList.remove('text-white');
+                    logoText.classList.add('text-space-900');
+                    
+                    navLinks.forEach(link => {
+                        link.classList.remove('text-white/90', 'hover:text-white');
+                        link.classList.add('text-space-800/80', 'hover:text-space-900');
+                    });
+
+                    navBtn.classList.remove('bg-white/10', 'border-white/30', 'text-white', 'hover:bg-white', 'hover:text-space-900');
+                    navBtn.classList.add('bg-space-900', 'text-white', 'hover:bg-taupe-500');
+
+                } else {
+                    navbar.classList.add('bg-transparent');
+                    navbar.classList.remove('bg-white/95', 'backdrop-blur-md', 'shadow-sm');
+                    
+                    logoText.classList.add('text-white');
+                    logoText.classList.remove('text-space-900');
+                    
+                    navLinks.forEach(link => {
+                        link.classList.add('text-white/90', 'hover:text-white');
+                        link.classList.remove('text-space-800/80', 'hover:text-space-900');
+                    });
+
+                    navBtn.classList.add('bg-white/10', 'border-white/30', 'text-white', 'hover:bg-white', 'hover:text-space-900');
+                    navBtn.classList.remove('bg-space-900', 'text-white', 'hover:bg-taupe-500');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
